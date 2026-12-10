@@ -1,0 +1,16 @@
+Options -Indexes
+RewriteEngine On
+
+# Custom 404 Page
+ErrorDocument 404 /sinar-muda/404.php
+
+# Proteksi direktori sensitif dari akses langsung browser
+RewriteRule ^(config|includes|database|storage)(/.*)?$ - [F,L]
+
+# Clean URL SEO-Friendly (opsional, tetap kompatibel dengan .php)
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^artikel/([a-zA-Z0-9-]+)/?$ artikel.php?slug=$1 [L,QSA]
+RewriteRule ^paket/?$ paket.php [L,QSA]
+RewriteRule ^alat/?$ alat.php [L,QSA]
+RewriteRule ^blog/?$ blog.php [L,QSA]
+RewriteRule ^tentang/?$ tentang.php [L,QSA]

@@ -1,0 +1,1025 @@
+/* ==========================================================================
+   Sinar Muda – Stylesheet
+   Daftar isi:
+   1. Variabel (tema terang & gelap)    7. Tombol & badge
+   2. Reset & dasar                     8. Form
+   3. Header & navigasi                 9. Tabel & tampilan data
+   4. Hero & seksi beranda             10. Notifikasi & modal
+   5. Grid & kartu produk              11. Footer & strip kepercayaan
+   6. Kartu umum                       12. Halaman auth & paginasi
+                                       13. Responsif (mobile)
+   ========================================================================== */
+
+
+/* 1. VARIABEL ------------------------------------------------------------- */
+
+:root {
+  /* Warna */
+  --pr: #8E1B2B;   /* aksen utama (maroon) */
+  --ac: #8E1B2B;
+  --bg: #F6F3EE;   /* latar halaman */
+  --cd: #FBF9F6;   /* latar kartu */
+  --sf: #EAE4DB;   /* permukaan / tile */
+  --tx: #1B1A19;   /* teks */
+  --mt: #6F6A63;   /* teks sekunder */
+  --ln: #DDD7CE;   /* garis */
+
+  /* Status */
+  --ok: #2F6B3F;
+  --wr: #8A5A12;
+  --er: #A32424;
+  --in: #2B4C8C;
+
+  /* Font judul */
+  --se: "Fraunces", Georgia, "Times New Roman", serif;
+
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Tema gelap otomatis mengikuti perangkat */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pr: #d0606c;
+    --bg: #161514;
+    --cd: #1d1c1a;
+    --sf: #262421;
+    --tx: #F1ECE4;
+    --mt: #a39d93;
+    --ln: #34312d;
+    --ok: #6fcf8a;
+    --wr: #e0b25a;
+    --er: #f08080;
+    --in: #8fb0ff;
+    color-scheme: dark;
+  }
+}
+
+/* Tema gelap manual (atribut data-theme="dark") */
+:root[data-theme="dark"] {
+  --pr: #d0606c;
+  --bg: #161514;
+  --cd: #1d1c1a;
+  --sf: #262421;
+  --tx: #F1ECE4;
+  --mt: #a39d93;
+  --ln: #34312d;
+  --ok: #6fcf8a;
+  --wr: #e0b25a;
+  --er: #f08080;
+  --in: #8fb0ff;
+  color-scheme: dark;
+}
+
+
+/* 2. RESET & DASAR -------------------------------------------------------- */
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font: 400 14px/1.6 "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+/* Menutup area status bar di perangkat dengan notch */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--tx);
+  z-index: 30;
+}
+
+main {
+  max-width: 1120px;
+  margin: auto;
+  padding: 32px 24px 72px;
+}
+
+h1,
+h2 {
+  font-family: var(--se);
+  font-weight: 400;
+  letter-spacing: -.01em;
+}
+
+h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin: 0 0 6px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.mt {
+  color: var(--mt);
+}
+
+
+/* 3. HEADER & NAVIGASI ---------------------------------------------------- */
+
+.ann {
+  background: var(--tx);
+  color: var(--bg);
+  text-align: center;
+  font-size: 12px;
+  padding: 8px 16px;
+}
+
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--ln);
+}
+
+.bar {
+  max-width: 1120px;
+  margin: auto;
+  padding: 14px 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  font: 400 24px/1 var(--se);
+  color: var(--tx);
+  text-decoration: none;
+}
+
+.logo small {
+  display: block;
+  font: 400 11px "Plus Jakarta Sans", sans-serif;
+  color: var(--mt);
+  margin-top: 4px;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+}
+
+nav a {
+  color: var(--tx);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+}
+
+nav a.on,
+nav a:hover {
+  border-color: var(--tx);
+}
+
+/* Area akun (kanan atas) */
+.acc {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 13px;
+}
+
+.acc a,
+.lk {
+  color: var(--tx);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.acc a.on {
+  text-decoration: underline;
+}
+
+/* Sub-navigasi panel admin */
+.sub {
+  background: var(--cd);
+  border-top: 1px solid var(--ln);
+}
+
+.sub .bar {
+  display: flex;
+  padding: 8px 24px;
+}
+
+.sub nav {
+  gap: 20px;
+  justify-content: flex-start;
+}
+
+
+/* 4. HERO & SEKSI BERANDA ------------------------------------------------- */
+
+
+/* HERO BANNER SINAR MUDA */
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 560px;
+    width: 100%;
+    margin-bottom: 64px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 15, 13, 0.82) 0%,
+            rgba(20, 15, 13, 0.58) 45%,
+            rgba(20, 15, 13, 0.08) 100%
+        ),
+        url('../img/hero.png');
+
+    background-size: cover;
+    background-position: center;
+}
+
+/* Konten tulisan */
+.hc {
+    position: relative;
+    z-index: 2;
+    padding: 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 680px;
+}
+
+.hero-label {
+    color: #E8C9B8;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.hc h1 {
+    font-family: var(--se);
+    font-size: 52px;
+    line-height: 1.15;
+    font-weight: 400;
+    color: #fff;
+    max-width: 580px;
+    margin: 0;
+}
+
+.hc p {
+    color: rgba(255,255,255,0.85);
+    max-width: 480px;
+    margin: 8px 0 20px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hb {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Tombol */
+.hero .btn {
+    background: #F6F3EE;
+    color: #1B1A19;
+    border-color: #F6F3EE;
+}
+
+.hero .btn.s {
+    background: transparent;
+    color: #fff;
+    border-color: #fff;
+}
+
+.hero .btn:hover {
+    opacity: 0.85;
+    transition: 0.2s;
+}
+
+/* Seksi dua kolom: judul di kiri, grid di kanan */
+.sec {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 32px;
+  margin-bottom: 64px;
+}
+
+.sec h2 {
+  font-size: 24px;
+}
+
+/* Tautan bergaris bawah (juga dipakai sebagai tombol teks) */
+.sec a,
+.lnk {
+  color: var(--tx);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--tx);
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border-width: 0 0 1px;
+  padding: 0 0 2px;
+}
+
+
+/* 5. GRID & KARTU PRODUK -------------------------------------------------- */
+
+.grid {
+  display: grid;
+  gap: 32px 20px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.tile {
+  aspect-ratio: 4 / 5;
+  background: var(--sf);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--se);
+  color: var(--tx);
+  gap: 4px;
+}
+
+.tile b {
+  font-weight: 400;
+  font-size: 72px;
+  line-height: 1;
+}
+
+.tile span {
+  font: 400 12px "Plus Jakarta Sans", sans-serif;
+  color: var(--mt);
+}
+
+.pc h3 {
+  font: 400 15px/1.3 "Plus Jakarta Sans", sans-serif;
+  margin: 14px 0 2px;
+}
+
+.pc .price {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pc p {
+  margin: 4px 0 12px;
+  font-size: 12px;
+}
+
+
+/* 6. KARTU UMUM ----------------------------------------------------------- */
+
+.card {
+  background: var(--cd);
+  border: 1px solid var(--ln);
+  border-radius: 4px;
+  padding: 20px;
+}
+
+.kpi {
+  font: 400 30px var(--se);
+}
+
+.two {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1.4fr 1fr;
+}
+
+.sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ln);
+}
+
+.sum.t {
+  font-weight: 600;
+  font-size: 16px;
+  border: 0;
+}
+
+.empty {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--mt);
+}
+
+
+/* 7. TOMBOL & BADGE ------------------------------------------------------- */
+
+.btn {
+  background: var(--tx);
+  color: var(--bg);
+  border: 1px solid var(--tx);
+  border-radius: 2px;
+  padding: 11px 20px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn.s {
+  background: transparent;
+  color: var(--tx);
+}
+
+.btn.d {
+  background: var(--er);
+  border-color: var(--er);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* Indikator fokus keyboard */
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+textarea:focus-visible,
+.lk:focus-visible {
+  outline: 2px solid var(--tx);
+  outline-offset: 2px;
+}
+
+/* Badge status: titik berwarna + teks */
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 6px;
+}
+
+.b-Menunggu {
+  color: var(--wr);
+}
+
+.b-Dikonfirmasi,
+.b-Terverifikasi,
+.b-Aktif {
+  color: var(--ok);
+}
+
+.b-Selesai {
+  color: var(--in);
+}
+
+.b-Dibatalkan,
+.b-Ditolak,
+.b-Habis {
+  color: var(--er);
+}
+
+
+/* 8. FORM ----------------------------------------------------------------- */
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 12px;
+  margin: 16px 0 6px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--ln);
+  border-radius: 2px;
+  background: var(--cd);
+  color: var(--tx);
+  font: inherit;
+}
+
+.row {
+  display: grid;
+  gap: 0 16px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.field-err {
+  color: var(--er);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.err {
+  border-left: 3px solid var(--er);
+  background: var(--cd);
+  color: var(--er);
+  padding: 8px 12px;
+  margin: 10px 0;
+}
+
+.tools {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+.tools > * {
+  width: auto;
+  flex: 1;
+  min-width: 140px;
+}
+
+.seg {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.seg button {
+  flex: 1;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qty button {
+  width: 30px;
+  height: 30px;
+  border-radius: 2px;
+  border: 1px solid var(--ln);
+  background: var(--cd);
+  color: var(--tx);
+  cursor: pointer;
+}
+
+
+/* 9. TABEL ---------------------------------------------------------------- */
+
+.tbl {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--cd);
+  border: 1px solid var(--ln);
+}
+
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--ln);
+  white-space: nowrap;
+}
+
+th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mt);
+}
+
+tr.cl {
+  cursor: pointer;
+}
+
+tr.cl:hover {
+  background: var(--sf);
+}
+
+
+/* 10. NOTIFIKASI & MODAL -------------------------------------------------- */
+
+#toast {
+  position: fixed;
+  right: 16px;
+  top: calc(env(safe-area-inset-top, 0px) + 80px);
+  z-index: 50;
+  display: grid;
+  gap: 8px;
+}
+
+.tt {
+  background: var(--tx);
+  color: var(--bg);
+  padding: 12px 18px;
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.tt.e {
+  background: var(--er);
+  color: #fff;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 16, .55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 40;
+}
+
+.modal .card {
+  max-width: 440px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+}
+
+
+/* 11. FOOTER & STRIP KEPERCAYAAN ------------------------------------------ */
+
+.trust {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  background: var(--sf);
+  padding: 28px 32px;
+  margin-top: -16px;
+}
+
+.trust b {
+  display: block;
+  font-size: 13px;
+}
+
+.trust span {
+  font-size: 12px;
+  color: var(--mt);
+}
+
+footer {
+  border-top: 1px solid var(--ln);
+  padding: 40px 24px;
+}
+
+.fi {
+  max-width: 1120px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 32px;
+  font-size: 13px;
+}
+
+.fi a {
+  display: block;
+  color: var(--mt);
+  text-decoration: none;
+  margin-top: 6px;
+}
+
+.fi b {
+  font-weight: 600;
+}
+
+.fi .lg {
+  font: 400 20px var(--se);
+}
+
+
+/* 12. HALAMAN AUTH & PAGINASI --------------------------------------------- */
+
+.auth {
+  max-width: 420px;
+  margin: 24px auto;
+}
+
+.auth h1 {
+  margin-bottom: 4px;
+}
+
+.pg {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.pg a {
+  padding: 6px 12px;
+  border: 1px solid var(--ln);
+  border-radius: 2px;
+  color: var(--tx);
+  text-decoration: none;
+}
+
+.pg a.on {
+  background: var(--tx);
+  color: var(--bg);
+}
+
+
+/* 13. RESPONSIF (LAYAR ≤ 760px) ------------------------------------------- */
+
+@media (max-width: 760px) {
+  main {
+    padding: 20px 16px 56px;
+  }
+
+  /* Header: logo + akun di baris pertama, menu bisa digeser di baris kedua */
+  .bar {
+    grid-template-columns: 1fr auto;
+    padding: 12px 16px;
+  }
+
+  nav {
+    grid-column: 1 / -1;
+    order: 3;
+    gap: 20px;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  /* Layout banyak kolom menjadi satu kolom */
+  .hero,
+  .sec,
+  .two,
+  .row,
+  .trust,
+  .fi {
+    grid-template-columns: 1fr;
+  }
+
+  
+@media (max-width: 760px) {
+
+    .hero {
+        min-height: 480px;
+        margin-bottom: 40px;
+
+        background-position: center;
+    }
+
+    .hc {
+        padding: 40px 24px;
+    }
+
+    .hc h1 {
+        font-size: 36px;
+    }
+
+    .hc p {
+        font-size: 13px;
+    }
+
+}
+
+  .art {
+    height: 240px;
+    padding: 24px 0 0;
+  }
+
+  .art svg {
+    height: 100%;
+  }
+
+  .sec {
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 12px;
+  }
+
+  .trust {
+    margin-top: 0;
+    padding: 24px 20px;
+  }
+}
+
+
+/* 14. PEMESANAN & PESANAN SAYA -------------------------------------------- */
+
+[hidden] {
+  display: none !important;
+}
+
+.btn.sm {
+  padding: 8px 14px;
+}
+
+a.btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--ln);
+  background: var(--cd);
+  padding: 12px 14px;
+  margin: 0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.choice input {
+  width: auto;
+  margin: 0;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.qrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ln);
+}
+
+.qrow input {
+  width: 76px;
+  text-align: center;
+}
+
+.sticky {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+}
+
+.ords {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  margin-top: 24px;
+}
+
+.ord-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.ord-act {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.note {
+  border-left: 3px solid var(--wr);
+  background: var(--cd);
+  padding: 8px 12px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+@media (max-width: 760px) {
+  .choices {
+    grid-template-columns: 1fr;
+  }
+
+  .sticky {
+    position: static;
+  }
+}
+
+
+/* 15. PANEL ADMIN --------------------------------------------------------- */
+
+.tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--ln);
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.tabs a {
+  padding: 8px 0;
+  color: var(--mt);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.tabs a.on {
+  color: var(--tx);
+  border-color: var(--tx);
+}
+
+.dl {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 12px;
+  margin: 0 0 16px;
+}
+
+.dl dt {
+  color: var(--mt);
+}
+
+.dl dd {
+  margin: 0;
+}
+
+.bukti {
+  max-width: 100%;
+  border: 1px solid var(--ln);
+}
+
+th a {
+  color: inherit;
+  text-decoration: none;
+}
+
+td.act a {
+  margin-right: 12px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+@media (max-width: 760px) {
+  .dl {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .dl dd {
+    margin-bottom: 8px;
+  }
+}

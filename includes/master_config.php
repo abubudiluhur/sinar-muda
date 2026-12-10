@@ -1,0 +1,72 @@
+<?php
+return [
+    'pelanggan' => [
+        'judul' => 'Pelanggan', 'pk' => 'id_plg', 'prefix' => 'PLG', 'pad' => 2,
+        'cols'  => [['id_plg', 'ID'], ['nama', 'Nama'], ['no_tlp', 'No. telepon'], ['username', 'Username']],
+        'search' => ['nama', 'username', 'no_tlp', 'id_plg'],
+        'fields' => [
+            'nama'     => ['label' => 'Nama', 'type' => 'text', 'max' => 100, 'req' => true],
+            'alamat'   => ['label' => 'Alamat', 'type' => 'textarea'],
+            'no_tlp'   => ['label' => 'No. telepon', 'type' => 'tel', 'max' => 15, 'digits' => true],
+            'username' => ['label' => 'Username', 'type' => 'text', 'max' => 50, 'req' => true, 'unique' => true, 'pattern' => '/^[A-Za-z0-9_]{3,50}$/', 'hint' => '3–50 karakter: huruf, angka, garis bawah'],
+            'password' => ['label' => 'Password', 'type' => 'password'],
+        ],
+        'deps' => [['pesanan', 'id_plg', 'pesanan', true], ['lihat', 'id_plg', 'catatan alat yang dilihat', false]],
+    ],
+    'paket' => [
+        'judul' => 'Paket', 'pk' => 'kd_paket', 'prefix' => 'PKT', 'pad' => 2,
+        'cols'  => [['kd_paket', 'Kode'], ['nama_paket', 'Nama paket'], ['harga', 'Harga', 'rupiah'], ['durasi_jam', 'Durasi (jam)'], ['jumlah_personel', 'Personel'], ['biaya_transportasi', 'Transportasi', 'rupiah']],
+        'search' => ['nama_paket', 'kd_paket'],
+        'fields' => [
+            'nama_paket'         => ['label' => 'Nama paket', 'type' => 'text', 'max' => 100, 'req' => true],
+            'deskripsi'          => ['label' => 'Deskripsi lengkap', 'type' => 'textarea'],
+            'fasilitas'          => ['label' => 'Fasilitas (pisahkan dengan koma)', 'type' => 'textarea'],
+            'harga'              => ['label' => 'Harga (Rp)', 'type' => 'money', 'min' => 0, 'req' => true],
+            'durasi_jam'         => ['label' => 'Durasi (jam)', 'type' => 'int', 'min' => 1, 'req' => true],
+            'jumlah_personel'    => ['label' => 'Jumlah personel', 'type' => 'int', 'min' => 1, 'req' => true],
+            'biaya_transportasi' => ['label' => 'Biaya transportasi (Rp)', 'type' => 'money', 'min' => 0, 'req' => true],
+            'gambar'             => ['label' => 'Foto Paket (JPG/PNG/WEBP, maks 3 MB)', 'type' => 'image', 'dir' => 'assets/img/paket'],
+        ],
+        'deps' => [['pesanan', 'kd_paket', 'pesanan', true]],
+    ],
+    'personel' => [
+        'judul' => 'Personel', 'pk' => 'id_personel', 'prefix' => 'PRS', 'pad' => 2,
+        'cols'  => [['id_personel', 'ID'], ['nama', 'Nama'], ['peran_instrumen', 'Peran / instrumen'], ['no_tlp', 'No. telepon'], ['status_aktif', 'Status', 'badge']],
+        'search' => ['nama', 'peran_instrumen', 'id_personel'],
+        'fields' => [
+            'nama'            => ['label' => 'Nama', 'type' => 'text', 'max' => 100, 'req' => true],
+            'peran_instrumen' => ['label' => 'Peran / instrumen', 'type' => 'text', 'max' => 50, 'req' => true],
+            'no_tlp'          => ['label' => 'No. telepon', 'type' => 'tel', 'max' => 15, 'digits' => true],
+            'status_aktif'    => ['label' => 'Status', 'type' => 'select', 'options' => ['Aktif', 'Tidak Aktif'], 'req' => true],
+        ],
+        'deps' => [['pesanan', 'id_personel', 'pesanan (penugasan personel akan dikosongkan)', false]],
+        'hint_hapus' => 'Untuk personel yang tidak lagi bertugas, sebaiknya ubah statusnya menjadi Tidak Aktif.',
+    ],
+    'alat_musik' => [
+        'judul' => 'Alat musik', 'pk' => 'kd_alat', 'prefix' => 'ALT', 'pad' => 2,
+        'cols'  => [['kd_alat', 'Kode'], ['nama_alat', 'Nama alat'], ['jenis_alat', 'Jenis'], ['jumlah_stok', 'Stok'], ['kondisi', 'Kondisi'], ['harga_sewa', 'Harga sewa', 'rupiah']],
+        'search' => ['nama_alat', 'jenis_alat', 'kd_alat'],
+        'fields' => [
+            'nama_alat'   => ['label' => 'Nama alat', 'type' => 'text', 'max' => 100, 'req' => true],
+            'jenis_alat'  => ['label' => 'Jenis alat', 'type' => 'text', 'max' => 50],
+            'deskripsi'   => ['label' => 'Deskripsi & spesifikasi', 'type' => 'textarea'],
+            'jumlah_stok' => ['label' => 'Jumlah stok', 'type' => 'int', 'min' => 0, 'req' => true],
+            'kondisi'     => ['label' => 'Kondisi', 'type' => 'text', 'max' => 50],
+            'harga_sewa'  => ['label' => 'Harga sewa (Rp)', 'type' => 'money', 'min' => 0, 'req' => true],
+            'gambar'      => ['label' => 'Foto Alat Musik (JPG/PNG/WEBP, maks 3 MB)', 'type' => 'image', 'dir' => 'assets/img/alat'],
+        ],
+        'deps' => [['detail_pesanan', 'kd_alat', 'pesanan', true], ['lihat', 'kd_alat', 'catatan pelanggan yang melihat', false]],
+    ],
+    'admin' => [
+        'judul' => 'Pengguna admin', 'pk' => 'id_admin', 'prefix' => 'ADM', 'pad' => 2,
+        'cols'  => [['id_admin', 'ID'], ['nama', 'Nama'], ['username', 'Username'], ['no_tlp', 'No. telepon']],
+        'search' => ['nama', 'username', 'id_admin'],
+        'fields' => [
+            'nama'     => ['label' => 'Nama', 'type' => 'text', 'max' => 100, 'req' => true],
+            'username' => ['label' => 'Username', 'type' => 'text', 'max' => 50, 'req' => true, 'unique' => true, 'pattern' => '/^[A-Za-z0-9_]{3,50}$/', 'hint' => '3–50 karakter: huruf, angka, garis bawah'],
+            'password' => ['label' => 'Password', 'type' => 'password'],
+            'no_tlp'   => ['label' => 'No. telepon', 'type' => 'tel', 'max' => 15, 'digits' => true],
+        ],
+        'deps' => [['pembayaran', 'id_admin', 'pembayaran yang pernah diverifikasi (nama verifikator akan dikosongkan)', false]],
+    ],
+];

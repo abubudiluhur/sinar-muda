@@ -1,0 +1,14 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /storage/
+Disallow: /database/
+Disallow: /keranjang.php
+Disallow: /checkout.php
+Disallow: /bayar.php
+Disallow: /invoice.php
+Disallow: /pesanan-saya.php
+Disallow: /profil.php
+
+Sitemap: https://domain-anda.id/sitemap.php
