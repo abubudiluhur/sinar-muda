@@ -5,10 +5,10 @@ return [
     'site_url' => 'http://localhost/sinar-muda', // Isi URL domain penuh saat production (mis. https://sanggarsinarmuda.id)
     'env'      => 'development', // Ubah ke 'production' saat online (otomatis mematikan display_errors)
     'db' => [
-        'host'    => 'localhost',
-        'name'    => 'db_gambang_kromong',
-        'user'    => 'root',
-        'pass'    => '',
+        'host'    => 'sql313.infinityfree.com',
+        'name'    => 'if0_43665109_sinarmuda',
+        'user'    => 'if0_43665109',
+        'pass'    => 'B4udDy0x26',
         'charset' => 'utf8mb4',
     ],
     // Konfigurasi Midtrans Sandbox / Production
